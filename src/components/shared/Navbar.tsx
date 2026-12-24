@@ -80,7 +80,7 @@ export default function Navbar() {
       {/* Drawer del Menú Móvil */}
       <nav
         className={`fixed bottom-0 top-0 right-0 z-50 w-64 bg-white p-6 flex flex-col gap-4 transition-transform duration-300 ease-in-out shadow-xl border-l border-stone-100 md:hidden ${
-          mobileMenuOpen ? 'transtone-x-0' : 'transtone-x-full'
+          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ backgroundColor: '#ffffff', opacity: 1 }}
       >

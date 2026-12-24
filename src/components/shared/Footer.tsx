@@ -50,6 +50,9 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-stone-200 pt-6 text-xs text-stone-500 md:flex-row">
           <p>&copy; {new Date().getFullYear()} AutomotoresSalas. Todos los derechos reservados.</p>
+          <a href="/autos/CREDITS.md" className="hover:text-orange-700">
+            Créditos de las fotos
+          </a>
           <Link href="/login" className="hover:text-orange-700">
             Acceso Staff
           </Link>
