@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import { NotaCuotas } from '@/components/shared/NotaCuotas';
-import { VehiculoCard } from '@/components/shared/VehiculoCard';
+import { ListaVehiculos } from '@/components/shared/ListaVehiculos';
 import { Vehiculo } from '@/core/types/vehiculo';
 
 interface CatalogoGridProps {
@@ -60,11 +60,7 @@ export function CatalogoGrid({ vehiculos, loading, error, handleClearFilters }: 
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {vehiculos.map((v) => (
-          <VehiculoCard key={v.id} vehiculo={v} />
-        ))}
-      </div>
+      <ListaVehiculos vehiculos={vehiculos} />
       <NotaCuotas />
     </div>
   );

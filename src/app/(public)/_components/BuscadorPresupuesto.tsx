@@ -5,23 +5,18 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { MontoInput } from '@/components/shared/MontoInput';
 import { NotaCuotas } from '@/components/shared/NotaCuotas';
-import { VehiculoCard } from '@/components/shared/VehiculoCard';
+import { ListaVehiculos } from '@/components/shared/ListaVehiculos';
 import type { Vehiculo } from '@/core/types/vehiculo';
 import { alcanza, hayPresupuesto, type Presupuesto } from '@/core/utils/cuotas';
 import { formatCurrency } from '@/core/utils/finance';
 
 const INICIAL: Presupuesto = { modo: 'contado', efectivo: 0, cuotaMaxima: 0, usado: 0 };
-const POR_PAGINA = 9;
 
 export function BuscadorPresupuesto({ vehiculos }: { vehiculos: Vehiculo[] }) {
   const [p, setP] = useState<Presupuesto>(INICIAL);
   const [conUsado, setConUsado] = useState(false);
-  const [visibles, setVisibles] = useState(POR_PAGINA);
 
-  const cambiar = (cambios: Partial<Presupuesto>) => {
-    setP((prev) => ({ ...prev, ...cambios }));
-    setVisibles(POR_PAGINA);
-  };
+  const cambiar = (cambios: Partial<Presupuesto>) => setP((prev) => ({ ...prev, ...cambios }));
 
   const activo = hayPresupuesto(p);
   // Con presupuesto cargado, primero lo mejor que alcanza
@@ -112,22 +107,9 @@ export function BuscadorPresupuesto({ vehiculos }: { vehiculos: Vehiculo[] }) {
             {p.modo === 'cuotas' && '; probá subir el adelanto o la cuota'}.
           </p>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {resultados.slice(0, visibles).map((v) => (
-              <VehiculoCard key={v.id} vehiculo={v} />
-            ))}
-          </div>
+          <ListaVehiculos key={JSON.stringify(p)} vehiculos={resultados} />
         )}
 
-        {resultados.length > visibles && (
-          <button
-            type="button"
-            onClick={() => setVisibles(visibles + POR_PAGINA)}
-            className="mx-auto block cursor-pointer rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-100"
-          >
-            Ver más
-          </button>
-        )}
         <NotaCuotas />
       </section>
     </div>
