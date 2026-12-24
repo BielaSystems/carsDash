@@ -1,5 +1,20 @@
 # AutoGestion ERP - Plataforma Inteligente de Gestión de Concesionarias
 
+
+> ### Esta rama es la demo de portfolio
+> Funciona sin backend: los datos son ficticios, están sembrados en `src/core/demo/seed.ts` y el sistema es de **solo lectura**. El asistente y "Reformular con IA" devuelven respuestas simuladas.
+>
+> | Usuario | Contraseña | Acceso |
+> | :--- | :--- | :--- |
+> | `admin@demo.com` | `demo1234` | Todos los módulos |
+> | `vendedor@demo.com` | `demo1234` | Sin Finanzas ni Ajustes |
+>
+> ```bash
+> npm install && npm run dev
+> ```
+>
+> La versión completa, con Supabase (PostgreSQL, Auth, RLS, Storage) y Gemini, está en la rama [`supabase`](../../tree/supabase). Lo que sigue describe esa versión.
+
 ---
 
 ## 1. Resumen Ejecutivo y Enfoque de Negocio

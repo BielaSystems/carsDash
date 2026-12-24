@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import { supabase } from '@/core/services/supabase';
+import { notifyIfReadOnly } from '@/core/demo/notify';
 import { useEmpleados } from '@/core/hooks/useEmpleados';
 import { getPeriodValue } from '@/core/utils/finance';
 
@@ -155,6 +156,7 @@ export function useFinanzas() {
 
       const data = await response.json();
 
+      notifyIfReadOnly(response);
       if (!response.ok) {
         throw new Error(data.error || 'Error al procesar la liquidación.');
       }
