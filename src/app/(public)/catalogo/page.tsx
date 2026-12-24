@@ -37,11 +37,11 @@ export default function CatalogoPage() {
     <div className="space-y-8 py-4">
       {/* Encabezado */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Nuestro Catálogo de Vehículos
+        <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+          Catálogo
         </h1>
-        <p className="text-slate-500 text-sm max-w-2xl">
-          Explora nuestra selección exclusiva de vehículos listos para transferir. Todos los autos que se muestran aquí están disponibles y listos para entrega inmediata.
+        <p className="text-stone-500 text-sm max-w-2xl">
+          Mirá todo lo que tenemos disponible para entrega inmediata.
         </p>
       </div>
 

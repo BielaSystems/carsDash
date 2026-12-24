@@ -14,5 +14,5 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json({ response: replyToCustomer(last) });
+  return NextResponse.json({ response: replyToCustomer(last, typeof body.vehiculoId === 'string' ? body.vehiculoId : undefined) });
 }
