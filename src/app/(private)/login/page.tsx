@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/core/services/supabase';
 import { Lock, Mail, Car, AlertCircle } from 'lucide-react';
+import { DEMO_USERS } from '@/core/demo/config';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -65,6 +66,31 @@ export default function LoginPage() {
           <p className="mt-2 text-sm text-slate-500">
             Ingresa tus credenciales para gestionar inventarios y operaciones
           </p>
+        </div>
+
+        <div className="space-y-2 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+          <p className="text-xs font-bold text-indigo-900">Credenciales de demostración</p>
+          {DEMO_USERS.map((user) => (
+            <button
+              key={user.email}
+              type="button"
+              onClick={() => {
+                setEmail(user.email);
+                setPassword(user.password);
+                setError(null);
+              }}
+              className="flex w-full items-center justify-between gap-3 rounded-lg border border-indigo-100 bg-white px-3 py-2 text-left transition-colors hover:border-indigo-400 cursor-pointer"
+            >
+              <span className="min-w-0">
+                <span className="block text-xs font-bold text-slate-800">{user.rol}</span>
+                <span className="block truncate text-[11px] text-slate-500">
+                  {user.email} · {user.password}
+                </span>
+                <span className="block text-[11px] text-slate-400">{user.detalle}</span>
+              </span>
+              <span className="shrink-0 text-[11px] font-bold text-indigo-600">Usar</span>
+            </button>
+          ))}
         </div>
 
         {error && (

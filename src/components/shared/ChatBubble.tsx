@@ -117,8 +117,8 @@ export default function ChatBubble() {
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-indigo-200 animate-pulse" />
               <div>
-                <h3 className="font-semibold text-sm leading-tight">Asesor Virtual IA</h3>
-                <span className="text-[10px] text-indigo-200">Consultando stock disponible en tiempo real</span>
+                <h3 className="font-semibold text-sm leading-tight">Asesor Virtual (demo)</h3>
+                <span className="text-[10px] text-indigo-200">Respuestas simuladas sobre el stock de la demo</span>
               </div>
             </div>
             <button

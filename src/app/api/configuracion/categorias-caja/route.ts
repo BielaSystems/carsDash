@@ -1,10 +1,10 @@
+import { readOnlyResponse } from '@/core/demo/readOnly';
 import { NextResponse } from 'next/server';
-import { getSupabaseAuthClient } from '@/core/services/supabase';
+import { supabase } from '@/core/services/supabase';
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const supabaseClient = getSupabaseAuthClient(request);
-    const { data, error } = await supabaseClient
+    const { data, error } = await supabase
       .from('categorias_caja')
       .select('*')
       .order('nombre', { ascending: true });
@@ -21,39 +21,6 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
-  try {
-    const supabaseClient = getSupabaseAuthClient(request);
-    const body = await request.json().catch(() => null);
-    if (!body || !body.nombre || !body.tipo_permitido) {
-      return NextResponse.json(
-        { error: 'Faltan parámetros requeridos: nombre y tipo_permitido.' },
-        { status: 400 }
-      );
-    }
-
-    const { nombre, tipo_permitido } = body;
-    const cleanNombre = nombre.trim().toUpperCase().replace(/\s+/g, '_');
-
-    const { data, error } = await supabaseClient
-      .from('categorias_caja')
-      .insert([
-        {
-          nombre: cleanNombre,
-          tipo_permitido
-        }
-      ])
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    return NextResponse.json({ success: true, categoria: data });
-  } catch (error: unknown) {
-    console.error('Error creating category API:', error);
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Error al crear la categoría.' },
-      { status: 500 }
-    );
-  }
+export async function POST() {
+  return readOnlyResponse();
 }

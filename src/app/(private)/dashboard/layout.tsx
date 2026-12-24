@@ -16,7 +16,8 @@ import {
   X,
   User,
   CreditCard,
-  Settings
+  Settings,
+  Lock
 } from 'lucide-react';
 
 export default function DashboardLayout({
@@ -247,6 +248,10 @@ export default function DashboardLayout({
 
         {/* Área del Dashboard */}
         <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto overflow-x-hidden min-w-0">
+          <p className="mb-6 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-900">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+            Modo demo: datos ficticios y solo lectura. Podés recorrer todo, pero no se guardan cambios.
+          </p>
           {children}
         </main>
       </div>

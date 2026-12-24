@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/core/services/supabase';
+import { notifyIfReadOnly } from '@/core/demo/notify';
 import { 
   Settings, 
   Shield, 
@@ -66,6 +67,7 @@ export default function ConfiguracionPage() {
         }
       });
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al obtener roles.');
       setRoles(data || []);
     } catch (err: unknown) {
@@ -89,6 +91,7 @@ export default function ConfiguracionPage() {
         }
       });
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al obtener categorías.');
       setCategorias(data || []);
     } catch (err: unknown) {
@@ -141,6 +144,7 @@ export default function ConfiguracionPage() {
       });
 
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al guardar el rol.');
 
       setSuccessMsg(editingRole ? 'Rol actualizado correctamente.' : 'Rol creado correctamente.');
@@ -184,6 +188,7 @@ export default function ConfiguracionPage() {
       });
 
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al guardar la categoría.');
 
       setSuccessMsg(editingCat ? 'Categoría actualizada correctamente.' : 'Categoría creada correctamente.');
@@ -217,6 +222,7 @@ export default function ConfiguracionPage() {
       });
 
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al eliminar el rol.');
 
       setSuccessMsg('Rol eliminado correctamente.');
@@ -245,6 +251,7 @@ export default function ConfiguracionPage() {
       });
 
       const data = await response.json();
+      notifyIfReadOnly(response);
       if (!response.ok) throw new Error(data.error || 'Error al eliminar la categoría.');
 
       setSuccessMsg('Categoría eliminada correctamente.');

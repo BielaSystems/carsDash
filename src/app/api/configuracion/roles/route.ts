@@ -1,10 +1,10 @@
+import { readOnlyResponse } from '@/core/demo/readOnly';
 import { NextResponse } from 'next/server';
-import { getSupabaseAuthClient } from '@/core/services/supabase';
+import { supabase } from '@/core/services/supabase';
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const supabaseClient = getSupabaseAuthClient(request);
-    const { data, error } = await supabaseClient
+    const { data, error } = await supabase
       .from('roles')
       .select('*')
       .order('nombre', { ascending: true });
@@ -21,32 +21,6 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
-  try {
-    const supabaseClient = getSupabaseAuthClient(request);
-    const body = await request.json().catch(() => null);
-    if (!body || !body.nombre) {
-      return NextResponse.json(
-        { error: 'Falta el nombre del rol.' },
-        { status: 400 }
-      );
-    }
-
-    const { nombre } = body;
-    const { data, error } = await supabaseClient
-      .from('roles')
-      .insert([{ nombre: nombre.trim() }])
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    return NextResponse.json({ success: true, role: data });
-  } catch (error: unknown) {
-    console.error('Error creating role API:', error);
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Error al crear el rol.' },
-      { status: 500 }
-    );
-  }
+export async function POST() {
+  return readOnlyResponse();
 }

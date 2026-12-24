@@ -34,8 +34,4 @@ jobs:
         run: npx vitest run
 
       - name: Build Next.js Application
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: https://wspkybcgcxkxvgkcibro.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_placeholder
-          GEMINI_API_KEY: ai_placeholder
         run: npm run build
